@@ -1,5 +1,5 @@
-- [News]
- - [ReleaseNotes](Home.md)  
+- [首页](./Home)
+ - [历史版本](./ReleaseNotes)  
 - 使用手册  
  - 入门指南  
  - 配置参考手册  
