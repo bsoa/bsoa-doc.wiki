@@ -70,18 +70,21 @@
 
 ## 示例
 1. 指定**扩展点**
+
     ```java
     @Extensible(singleton = false)
     public abstract class Client {
     }
     ```
 2. 指定**扩展实现类**
+
     ```java
     @Extension("failover")
     public class FailoverClient extends AbstractClient {
     }
     ```
 3. **扩展描述文件** `META-INF/services/bsoa/io.bsoa.rpc.client.Client`
+
     ```properties
     failover=io.bsoa.rpc.client.FailoverClient
     或者直接
