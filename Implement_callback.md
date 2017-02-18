@@ -34,7 +34,8 @@ public interface Callback<Q, S> {
 
 ### 2.Callback生成
 1. 客户端在调用有Callback函数的方法（以下简称Callback方法）的时候，会传递一个Callback实现类，例如:
-    ```
+
+    ```java
     helloService.register(param, new Callback<List<String>, String>() {
             @Override
             public String notify(List<String> result) {
@@ -43,14 +44,16 @@ public interface Callback<Q, S> {
         });
     ```
 1. 发现这个方法是一个Callback方法（之前启动阶段已解析），进行特殊处理
-    ```
+
+    ```java
     if (CallbackUtils.hasCallbackParameter(key)) {
        CallbackUtils.preMsgSend(request, this.channel);
     }
     ```
 2. 先对这个实现类生成一个CallbackInsKey，保留CallbackInsKey和实现类的关系
 3. 虚拟一个CallbackStub对象(保存CallbackInsKey)，然后将Callback方法的Callback参数替换为CallbackStub
-    ```
+
+    ```java
     request.getArgs()[i] = new CallbackStub<>(callbackInsKey, reqClass);
     ```
 4. 视为一个正常请求，发送给服务端
@@ -59,20 +62,23 @@ public interface Callback<Q, S> {
 服务端收到请求后，会经过服务端处理：
 
 1. 发现这个方法是一个Callback方法（之前启动阶段已解析），进行特殊处理
-    ```
+
+    ```java
     if (CallbackUtils.hasCallbackParameter(key)) {
-                       CallbackUtils.preMsgSend(request, this.channel);
-                   }
+        CallbackUtils.preMsgSend(request, this.channel);
+    }
     ```
 
 2. 先根据当前长连接（客户端->服务端）生成一个反向长连接（服务端->客户端），按连接信息缓存起来
-    ```
+
+    ```java
     if (CallbackUtils.hasCallbackParameter(methodKey)) {
         CallbackUtils.preMsgHandle(request, channel);
     }
     ```
 3. 读取Callback方法的CallbackStub参数，然后将反向长连接设置到Stub中
-    ```
+
+    ```java
     ClientTransport clientTransport = ClientTransportFactory.getReverseClientTransport(channel);
     stub.setClientTransport(clientTransport).initByMessage(request);
     ```
@@ -84,19 +90,22 @@ public interface Callback<Q, S> {
 2. 服务端的CallbackStub拦截方法，拼装为RpcRequest，然后设置Head里的CallbackInsKey为stub的CallbackInsKey
 3. 服务端通过反向长连接，发送请求到客户端
 4. 客户端收到RpcRequest，发现Head里面带CallbackInsKey关键字，生成一个CallbackTask，异步执行
-    ```
+
+    ```java
     if (callbackInsKey != null) { // 服务端发来的callback请求
         CallbackTask task = new CallbackTask(request, clientTransport.getChannel());
         AsyncContext.getAsyncThreadPool().execute(task);
     }
     ```
 5. 客户端根据CallbackInsKey找到真正的Callback实例。
-    ```
+
+    ```java
     Callback callback = CallbackContext.getCallbackIns(callbackInsKey);
     ```
 6. 客户端执行真正调用后，作为一个正常的RpcResponse返回。
 7. 服务端收到响应后，根据连接信息，找到反向长连接，执行回复事件。
-    ```
+
+    ```java
     ClientTransport clientTransport = ClientTransportFactory.getReverseClientTransport(channelKey);
     clientTransport.receiveRpcResponse(response);
     ```
