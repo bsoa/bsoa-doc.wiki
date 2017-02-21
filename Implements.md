@@ -2,7 +2,7 @@
 
 ## 公共
 - [功能扩展 ExtensionLoader](./Implement_extension_loader)
-
+- [跨语言支持](./Implement_multiple_languages)
 
 ## 调用
 - [Callback](./Implement_callback)
