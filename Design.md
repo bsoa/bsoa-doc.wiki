@@ -1,5 +1,5 @@
 # 模块划分
-目前模块划分及其依赖如下:
+目前模块划分及其依赖如下:  
 
 模块名|中文名|说明|依赖|
 -------:|:-------|:------------------------|:-----
@@ -37,6 +37,7 @@ io.bsoa.rpc.protocol.ProtocolDecoder   |协议解码   | |bsoa、~~jsf、dubbo�
 io.bsoa.rpc.protocol.ProtocolEncoder   |协议编码   | |bsoa、~~jsf、dubbo、http~~
 io.bsoa.rpc.protocol.TelnetHandler     |telnet的响应| |version、help、ls
 io.bsoa.rpc.proxy.Proxy                |代理类    | |java、javassist
+io.bsoa.rpc.registry.Registry          |注册中心    | |zookeeper、redis、etcd
 io.bsoa.rpc.server.Server              |服务端实现 | | bsoa
 io.bsoa.rpc.transport.ClientTransport  |客户端长连接实现| |netty
 io.bsoa.rpc.transport.ServerTransport  |服务端长连接实现| |netty
